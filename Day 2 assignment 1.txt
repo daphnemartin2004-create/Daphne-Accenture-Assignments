@@ -1,0 +1,234 @@
+INSERT DATA
+
+db.products.insertMany([
+{
+name: "iPhone 14",
+category: "Electronics",
+price: 75000,
+stock: 25,
+brand: "Apple"
+},
+{
+name: "Samsung Galaxy S22",
+category: "Electronics",
+price: 65000,
+stock: 30,
+brand: "Samsung"
+},
+{
+name: "Dell Laptop",
+category: "Computers",
+price: 55000,
+stock: 15,
+brand: "Dell"
+},
+{
+name: "HP Pavilion Laptop",
+category: "Computers",
+price: 50000,
+stock: 12,
+brand: "HP"
+},
+{
+name: "Nike Shoes",
+category: "Fashion",
+price: 5000,
+stock: 50,
+brand: "Nike"
+},
+{
+name: "Adidas T-shirt",
+category: "Fashion",
+price: 1500,
+stock: 80,
+brand: "Adidas"
+},
+{
+name: "Sony Headphones",
+category: "Electronics",
+price: 3000,
+stock: 40,
+brand: "Sony"
+},
+{
+name: "Wooden Dining Table",
+category: "Furniture",
+price: 20000,
+stock: 5,
+brand: "IKEA"
+},
+{
+name: "Office Chair",
+category: "Furniture",
+price: 7000,
+stock: 20,
+brand: "Godrej"
+},
+{
+name: "Bluetooth Speaker",
+category: "Electronics",
+price: 2500,
+stock: 60,
+brand: "JBL"
+}
+])
+
+
+FIND OPERATIONS
+
+
+// 1. Find all products
+db.products.find()
+
+// 2. Display all products in formatted structure
+db.products.find().pretty()
+
+// 3. Find single product using unique field
+db.products.findOne({name: "iPhone 14"})
+
+// 4. Find Electronics products
+db.products.find({category: "Electronics"})
+
+// 5. Price less than 5000
+db.products.find({price: {$lt: 5000}})
+
+// 6. Price less than or equal to 5000
+db.products.find({price: {$lte: 5000}})
+
+// 7. Price greater than 5000
+db.products.find({price: {$gt: 5000}})
+
+// 8. Price greater than or equal to 5000
+db.products.find({price: {$gte: 5000}})
+
+// 9. Price not equal to 5000
+db.products.find({price: {$ne: 5000}})
+
+// 10. Price in list
+db.products.find({price: {$in: [1000, 2000, 5000]}})
+
+// 11. Price not in list
+db.products.find({price: {$nin: [1000, 2000, 5000]}})
+
+// 12. Category Electronics AND price 5000
+db.products.find({
+$and: [
+{category: "Electronics"},
+{price: 5000}
+]
+})
+
+// 13. Category Electronics OR brand Apple
+db.products.find({
+$or: [
+{category: "Electronics"},
+{brand: "Apple"}
+]
+})
+
+// 14. Price > 5000 OR brand Samsung
+db.products.find({
+$or: [
+{price: {$gt: 5000}},
+{brand: "Samsung"}
+]
+})
+
+// 15. Price between 5000 and 20000
+db.products.find({
+price: {$gte: 5000, $lte: 20000}
+})
+
+// 16. Price NOT greater than 5000
+db.products.find({
+price: {$not: {$gt: 5000}}
+})
+
+
+ UPDATE OPERATIONS
+
+
+// 1. Update product name using ID
+db.products.updateOne(
+{_id: ObjectId("6a0ff5bc996459abfd4a6f9d")},
+{$set: {name: "iPhone 15"}}
+)
+
+// 2. Update stock where price < 5000
+db.products.updateMany(
+{price: {$lt: 5000}},
+{$set: {stock: 100}}
+)
+
+// 3. Update price for one product
+db.products.updateOne(
+{name: "Nike Shoes"},
+{$set: {price: 5500}}
+)
+
+// 4. Update stock for Electronics products
+db.products.updateMany(
+{category: "Electronics"},
+{$set: {stock: 70}}
+)
+
+// 5. Replace entire document
+db.products.replaceOne(
+{name: "Office Chair"},
+{
+name: "Gaming Chair",
+category: "Furniture",
+price: 12000,
+stock: 10,
+brand: "Green Soul"
+}
+)
+
+
+DELETE OPERATIONS
+
+
+// 1. Delete product using name
+db.products.deleteOne({name: "Nike Shoes"})
+
+// 2. Delete one product where price < 2000
+db.products.deleteOne({price: {$lt: 2000}})
+
+// 3. Delete all products
+db.products.deleteMany({})
+
+
+PROJECTION & FILTERING
+
+
+// 1. Display only name and price
+db.products.find(
+{},
+{name: 1, price: 1}
+)
+
+// 2. Display name and price without ID
+db.products.find(
+{},
+{_id: 0, name: 1, price: 1}
+)
+
+
+LIMIT & PAGINATION
+
+
+// 1. Display first 5 products
+db.products.find().limit(5)
+
+// 2. Skip first 5 and show next 5
+db.products.find().skip(5).limit(5)
+
+
+SORTING
+
+
+// 1. Sort by price ascending
+db.products.find().sort({price: 1})
+
+// 2. Sort by price descending
+db.products.find().sort({price: -1})
